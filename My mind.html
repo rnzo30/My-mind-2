@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Cerebro</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4FF;--card:#fff;--text:#1E1B3A;--sub:#6E6B8E;--line:#E6E3F8;--inp:#F5F4FF;
+--p:#6C5CE7;--p2:#8B7CF6;--teal:#00B8A0;--coral:#FF7A59;--yel:#F6B73C;--blue:#3B9BFF;--pink:#F472B6;--red:#E5484D;
+--r:20px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12111F;--card:#1D1B31;--text:#F1F0FF;--sub:#9C99BE;--line:#2D2A48;--inp:#161428;--p:#8B7CF6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12111F;--card:#1D1B31;--text:#F1F0FF;--sub:#9C99BE;--line:#2D2A48;--inp:#161428;--p:#8B7CF6;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+#shell{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 8px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.brand b{background:linear-gradient(120deg,var(--p),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);font-weight:500}
+.ib{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px;cursor:pointer}
+#content{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 16px 120px}
+.page{display:none;animation:f .25s ease}.page.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:8px 0 14px}
+.st{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);margin:20px 4px 10px;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 18px rgba(80,60,200,.06)}
+.hero{background:linear-gradient(135deg,var(--p),#A855F7 55%,var(--coral));color:#fff;border-radius:28px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 30px rgba(108,92,231,.35)}
+.hero small{opacity:.85;font-size:13px}.hero h1{font-size:28px;font-weight:800;letter-spacing:-.5px;margin:2px 0 6px}.hero p{font-size:13px;opacity:.9}
+.ring{position:relative;width:84px;height:84px;flex-shrink:0}.ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.grow{flex:1;min-width:0}.t1{font-size:15px;font-weight:600}.t2{font-size:12px;color:var(--sub);margin-top:2px}.done{text-decoration:line-through;opacity:.45}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff;flex-shrink:0;cursor:pointer;transition:.15s}
+.ck.d{background:var(--teal);border-color:var(--teal)}
+.x{color:var(--sub);cursor:pointer;padding:4px 6px;font-size:15px}.x:hover{color:var(--red)}
+.chip{padding:4px 11px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.chip.u{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}.chip.s{background:color-mix(in srgb,var(--yel) 22%,transparent);color:#B07A00}.chip.o{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border:0;border-radius:14px;font:600 14px 'Outfit',sans-serif;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.96)}.btn.p{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;box-shadow:0 6px 16px rgba(108,92,231,.3)}
+.btn.g{background:var(--inp);color:var(--text);border:1px solid var(--line)}.btn.d{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}.btn.w{width:100%}.btn.sm{padding:7px 12px;font-size:12px}
+.inp{width:100%;padding:13px 14px;background:var(--inp);border:1.5px solid var(--line);border-radius:14px;color:var(--text);font:15px 'Outfit',sans-serif;outline:0;margin-bottom:10px}
+.inp:focus{border-color:var(--p)}textarea.inp{resize:vertical}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.tab{flex-shrink:0;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--sub);font:600 13px 'Outfit',sans-serif;cursor:pointer}
+.tab.on{background:var(--p);border-color:var(--p);color:#fff}.tabs.big .tab{flex:1;border-radius:14px;padding:11px}
+.tab.today:not(.on){border-color:var(--p);color:var(--p)}
+.slot{display:flex;border-bottom:1px solid var(--line)}.slot:last-child{border:0}
+.tm{width:62px;padding:12px 8px;font-size:11px;color:var(--sub);text-align:right;font-weight:600;border-right:1px solid var(--line);flex-shrink:0}
+.ev{flex:1;padding:12px 14px;font-size:14px;font-weight:600;border-left:4px solid var(--c,transparent);background:color-mix(in srgb,var(--c,transparent) 11%,var(--card));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ev.free{font-weight:400;font-size:12px;color:var(--sub)}.now{background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--p)) 28%,var(--card)),var(--card))}
+.now::after{content:'AHORA';font-size:9px;font-weight:800;letter-spacing:1px;background:var(--coral);color:#fff;padding:3px 8px;border-radius:99px}
+.k-m,.copper-bg{--c:var(--p)}.k-s,.green-bg{--c:var(--teal)}.k-l,.pink-bg{--c:var(--coral)}.k-h,.tan-bg{--c:var(--yel)}.k-e,.mint-bg{--c:var(--blue)}.blush-bg{--c:var(--pink)}
+.gh{background:linear-gradient(120deg,var(--p),#A855F7);color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between}
+.stats{display:flex;gap:10px;margin-bottom:14px}.stat{flex:1;text-align:center;padding:14px 8px}.stat b{display:block;font-size:24px;font-weight:800;color:var(--p)}.stat span{font-size:11px;color:var(--sub)}
+.timer{padding:18px;text-align:center}.timer .big{font-size:54px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:30px 16px;color:var(--sub);font-size:14px}.empty i{display:block;font-size:36px;font-style:normal;margin-bottom:6px}
+#nav{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(40,30,120,.18);z-index:50}
+.nb{flex:1;border:0;background:none;padding:8px 2px;border-radius:20px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;color:var(--sub)}
+.nb i{font-style:normal;font-size:19px}.nb span{font-size:10px;font-weight:700}.nb.on{background:var(--p);color:#fff}
+.fab{position:absolute;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--coral),#FF5C8A);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 8px 22px rgba(255,100,100,.4);z-index:40}
+.fab:active{transform:scale(.92)}
+#mbg{position:fixed;inset:0;background:rgba(18,14,40,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:100}#mbg.on{display:flex}
+#modal{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom,0px));max-height:90%;overflow-y:auto;animation:f .2s}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;margin-bottom:14px}
+#toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:200;pointer-events:none;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
+code{background:var(--inp);padding:1px 6px;border-radius:6px;font-size:12px}
+@media(min-width:900px){
+#shell{max-width:none;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr}
+#top{grid-column:1/-1;padding:18px 32px 10px}
+#nav{position:static;grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;gap:4px;margin:6px 0 20px 20px;padding:10px;align-self:start;backdrop-filter:none}
+.nb{flex:none;flex-direction:row;gap:12px;padding:13px 16px;justify-content:flex-start}
+.nb i{font-size:20px}.nb span{font-size:14px}
+#content{grid-column:2;grid-row:2;min-height:0;padding:6px 32px 60px}
+.fab{bottom:32px;right:40px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+#exList,#vacActs,#objList{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+#exList .card,#vacActs>.card,#objList .card{margin:0!important}
+.hero{padding:30px 34px}.hero h1{font-size:38px}
+#mbg{align-items:center}#modal{max-width:520px;border-radius:26px}
+}
+
+:root[data-mode="vac"]{--p:#0E93B5;--p2:#19B5C4}
+:root[data-mode="vac"] .hero{background:linear-gradient(135deg,#0E93B5,#19B5A6 50%,#F6A23C);box-shadow:0 12px 30px rgba(14,147,181,.3)}
+.ib.txt{width:auto;padding:0 10px;font:700 12px 'Outfit',sans-serif;color:var(--text)}
+.ib.on{background:var(--p);border-color:var(--p)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+label.lb{display:block;font-size:12px;font-weight:600;color:var(--sub);margin:0 2px 5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips .tab{padding:6px 11px;font-size:12px}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:.4s}
+.note{padding:12px 16px;border-radius:14px;margin-bottom:12px;font-size:13px;background:color-mix(in srgb,var(--yel) 18%,var(--card));border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:420px){#td{display:none}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div id="mbg" onclick="if(event.target===this)cm()"><div id="modal"><div class="mh"><span id="mt"></span><button class="ib" onclick="cm()">✕</button></div><div id="mb"></div></div></div>
+<div id="shell">
+  <div id="top"><div class="brand" id="brand"></div><div class="tr"><span id="td"></span><button class="ib txt" id="bMode" onclick="toggleMode()"></button><button class="ib txt" id="bLang" onclick="toggleLang()"></button><button class="ib" id="bTheme" onclick="theme()">🌓</button></div></div>
+  <div id="content">
+    <div class="page on" id="p-home"></div>
+    <div class="page" id="p-hor"><h2 id="hHor"></h2><div id="horBody"></div></div>
+    <div class="page" id="p-ex"><h2 id="hExT"></h2><div id="exList"></div></div>
+    <div class="page" id="p-vac"><div id="vacBody"></div></div>
+    <div class="page" id="p-tk"><h2 id="hTkT"></h2><div class="tabs" id="tkTabs"></div><div id="tkList"></div></div>
+    <div class="page" id="p-obj"><h2 id="hObj"></h2><div id="objBody"></div></div>
+  </div>
+  <button class="fab" id="bFab" onclick="fab()">+</button>
+  <nav id="nav"></nav>
+</div>
+<script>
+const S={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},getO(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},raw(k){try{return localStorage.getItem(k)}catch{return null}},put(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const K={ex:'mc_ex',tk:'mc_tk',br:'mc_br',esc:'mc_esc',bk:'mc_bk',act:'mc_act',obj:'mc_obj',va:'mc_vac_act',vs:'mc_vac_sch',vd:'mc_vac_dates',vl:'mc_vac_log',mem:'mc_vac_mem',cus:'mc_custom'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Idioma / Language ---------- */
+let lang=S.raw('mc_lang')==='en'?'en':'es';
+let mode=S.raw('mc_mode')==='vac'?'vac':'school';
+const T=(es,en)=>lang==='es'?es:en;
+const DICT={'Álgebra':'Algebra','Aritmética':'Arithmetic','Geometría':'Geometry','Física':'Physics','Química':'Chemistry','Razonamiento Matemático':'Math Reasoning','Biología':'Biology','Lenguaje':'Language','Razonamiento Verbal':'Verbal Reasoning','Literatura':'Literature','Historia Universal':'World History','Historia del Perú':'History of Peru','Geografía':'Geography','Inglés':'English','Ed. Física':'P.E.',
+'Formación / ingreso':'Assembly / entry','Recreo':'Break','Salida':'Dismissal',
+'Almuerzo':'Lunch','Desayuno':'Breakfast','Cena':'Dinner','Repasar clases del día':"Review today's classes",'Entrenamiento deportivo':'Sports training','Ducha / descanso':'Shower / rest','Tareas y deberes':'Homework','Tiempo libre / lectura':'Free time / reading','Dormir 💤':'Sleep 💤','Descanso activo / caminar':'Active rest / walk','Repasar Álgebra':'Review Algebra','Tiempo libre':'Free time','Preparar mochila mañana':"Pack tomorrow's bag",'Repasar Física y Química':'Review Physics and Chemistry','Tiempo libre / YouTube':'Free time / YouTube','Repasar para mañana':'Review for tomorrow','Preparar mochila':'Pack school bag','Descanso — fin de semana 🎉':'Rest — weekend 🎉','Tiempo libre / amigos':'Free time / friends','Desayuno tardío':'Late breakfast','Tiempo libre / salir':'Free time / go out','Repasar semana / tareas pendientes':'Review the week / pending tasks','Tiempo personal':'Personal time','Despertar tranquilo ☀️':'Slow wake-up ☀️','Desayuno familiar':'Family breakfast','Revisar tareas de la semana':"Check the week's homework",'Tiempo libre / descanso activo':'Free time / active rest','Preparar la semana':'Plan the week','Repasar estudios':'Study review',
+'Calentamiento 10 min':'Warm-up 10 min','Técnica individual':'Individual technique','Práctica principal':'Main practice','Juego / competencia':'Game / competition','Físico: saltos y sprints':'Fitness: jumps and sprints','Cardio final 10 min':'Final cardio 10 min','Estiramiento':'Stretching','Stretching / recuperación':'Stretching / recovery',
+'Losa / Coliseo':'Court / Gym','Losa / Parque':'Court / Park','Descanso activo':'Active rest','Deporte':'Sport'};
+const REV=Object.fromEntries(Object.entries(DICT).map(([a,b])=>[b,a]));
+const tx=s=>lang==='en'&&Object.hasOwn(DICT,s)?DICT[s]:s;
+const canon=s=>Object.hasOwn(REV,s)?REV[s]:s;
+
+const CURSOS=['Álgebra','Aritmética','Geometría','Física','Química','Razonamiento Matemático','Biología','Lenguaje','Razonamiento Verbal','Literatura','Historia Universal','Historia del Perú','Geografía','Inglés','Ed. Física'];
+const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const DEN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const dn=d=>lang==='es'?d:DEN[DAYS.indexOf(d)];
+const MES={es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const todayName=()=>DAYS[(new Date().getDay()+6)%7];
+
+/* ---------- Datos iniciales ---------- */
+const E=a=>a.map(([t,n])=>({t,n}));
+const dEsc=(()=>{const mk=c=>E([['7:00','Formación / ingreso'],['7:20',c[0]],['8:10',c[1]],['9:00','Recreo'],['9:20',c[2]],['10:10',c[3]],['11:00',c[4]],['11:50',c[5]],['12:40','Salida']]);
+return{Lunes:mk(['Álgebra','Física','Química','Historia del Perú','Lenguaje','Geometría']),Martes:mk(['Biología','Aritmética','Razonamiento Matemático','Literatura','Inglés','Geometría']),Miércoles:mk(['Física','Álgebra','Química','Razonamiento Verbal','Historia Universal','Geografía']),Jueves:mk(['Aritmética','Biología','Álgebra','Lenguaje','Ed. Física','Historia del Perú']),Viernes:mk(['Química','Razonamiento Matemático','Física','Literatura','Inglés','Geometría'])}})();
+const sp=(time,lugar,drills)=>({tiene:!!drills.length,time,lugar,drills});
+const W='Calentamiento 10 min';
+const dBk={Lunes:sp('4:00 pm – 6:00 pm','Losa / Coliseo',[W,'Técnica individual','Práctica principal','Juego / competencia','Cardio final 10 min']),Martes:sp('—','—',[]),Miércoles:sp('4:00 pm – 6:00 pm','Losa / Coliseo',[W,'Técnica individual','Práctica principal','Físico: saltos y sprints']),Jueves:sp('—','—',[]),Viernes:sp('4:00 pm – 6:30 pm','Losa / Coliseo',[W,'Juego / competencia','Estiramiento']),Sábado:sp('8:00 am – 10:00 am','Losa / Parque',['Técnica individual','Juego / competencia']),Domingo:{tiene:false,time:'—',lugar:'Descanso activo',drills:['Stretching / recuperación']}};
+const A=a=>a.map(([t,n,c])=>({t,n,c}));
+const SPT='Entrenamiento deportivo';
+const dAct={Lunes:A([['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Repasar clases del día','copper-bg'],['3:30 pm',SPT,'green-bg'],['6:00 pm','Ducha / descanso','mint-bg'],['7:00 pm','Tareas y deberes','tan-bg'],['9:00 pm','Tiempo libre / lectura','blush-bg'],['10:00 pm','Dormir 💤','mint-bg']]),
+Martes:A([['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Tareas y deberes','tan-bg'],['4:00 pm','Descanso activo / caminar','green-bg'],['5:00 pm','Repasar Álgebra','copper-bg'],['7:00 pm','Tiempo libre','blush-bg'],['9:30 pm','Preparar mochila mañana','tan-bg'],['10:00 pm','Dormir 💤','mint-bg']]),
+Miércoles:A([['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Repasar clases del día','copper-bg'],['3:30 pm',SPT,'green-bg'],['6:00 pm','Ducha / descanso','mint-bg'],['7:00 pm','Tareas y deberes','tan-bg'],['9:00 pm','Tiempo libre','blush-bg'],['10:00 pm','Dormir 💤','mint-bg']]),
+Jueves:A([['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Tareas y deberes','tan-bg'],['4:00 pm','Repasar Física y Química','copper-bg'],['6:00 pm','Tiempo libre / YouTube','blush-bg'],['8:00 pm','Repasar para mañana','copper-bg'],['9:30 pm','Preparar mochila','tan-bg'],['10:00 pm','Dormir 💤','mint-bg']]),
+Viernes:A([['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Descanso — fin de semana 🎉','blush-bg'],['4:00 pm',SPT,'green-bg'],['6:30 pm','Ducha / descanso','mint-bg'],['8:00 pm','Tiempo libre / amigos','blush-bg'],['11:00 pm','Dormir 💤','mint-bg']]),
+Sábado:A([['8:00 am',SPT,'green-bg'],['10:00 am','Desayuno tardío','mint-bg'],['11:00 am','Tiempo libre / salir','blush-bg'],['1:00 pm','Almuerzo','mint-bg'],['3:00 pm','Repasar semana / tareas pendientes','tan-bg'],['6:00 pm','Tiempo personal','blush-bg'],['11:00 pm','Dormir 💤','mint-bg']]),
+Domingo:A([['9:00 am','Despertar tranquilo ☀️','mint-bg'],['10:00 am','Desayuno familiar','mint-bg'],['11:00 am','Revisar tareas de la semana','tan-bg'],['1:00 pm','Almuerzo','mint-bg'],['2:00 pm','Tiempo libre / descanso activo','blush-bg'],['5:00 pm','Preparar la semana','copper-bg'],['7:00 pm','Repasar estudios','copper-bg'],['10:00 pm','Dormir 💤','mint-bg']])};
+if(!S.raw(K.esc))S.set(K.esc,dEsc);if(!S.raw(K.bk))S.set(K.bk,dBk);if(!S.raw(K.act))S.set(K.act,dAct);
+
+/* Migración: quita "básquet". Solo cambia textos originales, nunca lo que editaste. */
+(function(){if(S.raw('mc_v2'))return;
+const old={Lunes:[W,'Manejo de balón — dribbling','Tiro libre (50 intentos)','Plays ofensivos 2v2','Cardio final 10 min'],Miércoles:[W,'Defensa individual','Juego de posición 3v3','Tiro en movimiento','Físico: saltos y sprints'],Viernes:[W,'Scrimmage 5v5','Revisión de jugadas','Tiro libre final (25 intentos)'],Sábado:['Habilidades individuales','Crossover y eurostep','Partido amistoso']};
+const bk=S.getO(K.bk);for(const d in old)if(bk[d]&&JSON.stringify(bk[d].drills)===JSON.stringify(old[d]))bk[d].drills=dBk[d].drills;S.set(K.bk,bk);
+const a=S.getO(K.act);for(const d in a)a[d].forEach(x=>{if(x.n==='Entrenamiento básquet')x.n=SPT});S.set(K.act,a);S.put('mc_v2','1')})();
+
+/* ---------- Utilidades ---------- */
+let cur='home',tf='all',ot='w',hm=mode==='vac'?'vac':'escolar';
+const dd={};const day=k=>dd[k]||(k==='escolar'&&DAYS.indexOf(todayName())>4?'Lunes':todayName());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const du=s=>Math.round((pd(s)-pd(iso()))/864e5);
+const fd=s=>{const d=pd(s),m=MES[lang][d.getMonth()].slice(0,3);return lang==='es'?d.getDate()+' '+m:m+' '+d.getDate()};
+const cd=n=>n<0?`<span class="chip u">${T('venció','overdue')}</span>`:n===0?`<span class="chip u">${T('¡HOY!','TODAY!')}</span>`:n===1?`<span class="chip u">${T('mañana','tomorrow')}</span>`:`<span class="chip ${n<=3?'s':'o'}">${T('en','in')} ${n}d</span>`;
+let tto;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tto);tto=setTimeout(()=>t.classList.remove('on'),2200)};
+const om=(t,h)=>{$('mt').textContent=t;$('mb').innerHTML=h;$('mbg').classList.add('on')};
+const cm=()=>$('mbg').classList.remove('on');
+const done=m=>{cm();toast(m||T('✅ Guardado','✅ Saved'));renderAll()};
+const empty=(i,m)=>`<div class="empty"><i>${i}</i>${m}</div>`;
+const st=(a,b='')=>`<div class="st"><span>${a}</span><span>${b}</span></div>`;
+const opt=(list,sel)=>list.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(l)}</option>`).join('');
+/* "7:20", "15:30" o "3:30 pm" -> minutos */
+const mins=s=>{const m=String(s).match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?\s?m|p\.?\s?m)?/i);if(!m)return 1e4;let h=+m[1];const x=(m[3]||'').toLowerCase();if(x[0]==='p'&&h<12)h+=12;if(x[0]==='a'&&h===12)h=0;return h*60+(+m[2]||0)};
+const hhmm=v=>{const h=Math.floor(v/60)%24,m=v%60;return((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')};
+const range=s=>{const p=String(s||'').split(/[–—-]/);if(p.length<2)return null;const a=mins(p[0]),b=mins(p[1]);return a<1e4&&b<1e4&&b>a?[a,b]:null};
+
+/* ---------- Navegación, modo, idioma, tema ---------- */
+function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';S.put('mc_theme',r.dataset.theme)}
+{const th=S.raw('mc_theme');if(th)document.documentElement.dataset.theme=th}
+function toggleLang(){lang=lang==='es'?'en':'es';S.put('mc_lang',lang);cm();renderAll();toast(T('Idioma: Español','Language: English'))}
+function toggleMode(){mode=mode==='vac'?'school':'vac';S.put('mc_mode',mode);hm=mode==='vac'?'vac':'escolar';if(mode==='school'&&ot==='v')ot='w';cm();gp('home');toast(mode==='vac'?T('🏖️ Modo vacaciones activado','🏖️ Holiday mood on'):T('🎒 Modo escolar activado','🎒 School mode on'))}
+function gp(id){cur=id;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));renderAll();$('content').scrollTo({top:0})}
+function chrome(){document.documentElement.lang=lang;const v=mode==='vac';if(v)document.documentElement.dataset.mode='vac';else delete document.documentElement.dataset.mode;
+document.title=T('Mi Cerebro','My Brain');$('brand').innerHTML=T('mi <b>cerebro</b>','my <b>brain</b>');
+const n=new Date();$('td').textContent=n.getDate()+' '+MES[lang][n.getMonth()].slice(0,3).toUpperCase();
+$('bMode').textContent=v?'🏖️':'🎒';$('bMode').classList.toggle('on',v);$('bMode').title=$('bMode').ariaLabel=v?T('Salir del modo vacaciones','Leave holiday mood'):T('Activar modo vacaciones','Turn on holiday mood');
+$('bLang').textContent=lang==='es'?'EN':'ES';$('bLang').title=$('bLang').ariaLabel=T('Switch to English','Cambiar a español');$('bTheme').ariaLabel=T('Cambiar tema','Change theme');$('bFab').ariaLabel=T('Agregar','Add');
+$('nav').innerHTML=[['home','🏠',T('Hoy','Today')],['hor','🗓',T('Horario','Schedule')],v?['vac','🏖️',T('Vacaciones','Holidays')]:['ex','🎯',T('Exámenes','Exams')],['tk','✅',T('Tareas','Tasks')],['obj','🚀',T('Objetivos','Goals')]].map(([id,i,l])=>`<button class="nb ${cur===id?'on':''}" onclick="gp('${id}')"><i>${i}</i><span>${l}</span></button>`).join('');
+$('hHor').textContent=T('Mis horarios','My schedules');$('hExT').textContent=T('Exámenes','Exams');$('hTkT').textContent=T('Tareas','Tasks');$('hObj').textContent=T('Mis objetivos','My goals')}
+function fab(){if(cur==='home'||cur==='tk')addTask();else if(cur==='ex')addExam();else if(cur==='vac')editAct();else if(cur==='obj')editObj();else if(cur==='hor')editDay()}
+
+/* ---------- Exámenes ---------- */
+const courseOpts=()=>CURSOS.map(c=>[c,tx(c)]);
+function addExam(){om(T('Nuevo examen','New exam'),`<select class="inp" id="eC">${opt([['',T('Curso...','Course...')],...courseOpts()])}</select><input class="inp" type="date" id="eD"><textarea class="inp" id="eT" rows="2" placeholder="${T('Temas que entran (opcional)','Topics covered (optional)')}"></textarea><button class="btn p w" onclick="saveExam()">${T('Guardar','Save')}</button>`)}
+function saveExam(){const c=$('eC').value,d=$('eD').value;if(!c||!d)return toast(T('⚠️ Completa curso y fecha','⚠️ Fill in course and date'));const x=S.get(K.ex);x.push({id:uid(),course:c,date:d,topics:$('eT').value});x.sort((a,b)=>a.date.localeCompare(b.date));S.set(K.ex,x);done()}
+function delExam(id){S.set(K.ex,S.get(K.ex).filter(e=>e.id!==id));done(T('🗑 Eliminado','🗑 Deleted'))}
+function renderExams(){const x=S.get(K.ex);$('exList').innerHTML=x.length?x.map(e=>`<div class="card" style="margin-bottom:10px"><div class="row"><div class="grow"><div class="t1">${esc(tx(e.course))}</div><div class="t2">${fd(e.date)}</div></div>${cd(du(e.date))}</div>${e.topics?`<div class="row t2">📖 ${esc(e.topics)}</div>`:''}<div class="row" style="justify-content:flex-end"><button class="btn d sm" onclick="delExam('${e.id}')">${T('Eliminar','Delete')}</button></div></div>`).join(''):empty('🎯',T('Sin exámenes. Agrega uno con +','No exams. Add one with +'))}
+
+/* ---------- Tareas ---------- */
+function addTask(){om(T('Nueva tarea','New task'),`<select class="inp" id="tC">${opt([['',T('General (sin curso)','General (no course)')],...courseOpts()])}</select><input class="inp" id="tT" placeholder="${T('Descripción...','Description...')}"><input class="inp" type="date" id="tD"><button class="btn p w" onclick="saveTask()">${T('Guardar','Save')}</button>`)}
+function saveTask(){const t=$('tT').value.trim();if(!t)return toast(T('⚠️ Escribe la descripción','⚠️ Write a description'));const x=S.get(K.tk);x.unshift({id:uid(),course:$('tC').value,text:t,date:$('tD').value,done:false});S.set(K.tk,x);done()}
+function togTask(id){const x=S.get(K.tk),i=x.find(v=>v.id===id);if(i)i.done=!i.done;S.set(K.tk,x);renderAll()}
+function delTask(id){S.set(K.tk,S.get(K.tk).filter(v=>v.id!==id));done(T('🗑 Eliminada','🗑 Deleted'))}
+const tkRow=(t,del)=>`<div class="row" onclick="togTask('${t.id}')"><div class="ck ${t.done?'d':''}">${t.done?'✓':''}</div><div class="grow"><div class="t1 ${t.done?'done':''}">${esc(t.text)}</div><div class="t2">${esc(t.course?tx(t.course):'General')}</div></div>${t.date&&!t.done?cd(du(t.date)):''}${del?`<span class="x" onclick="event.stopPropagation();delTask('${t.id}')">✕</span>`:''}</div>`;
+function renderTasks(){$('tkTabs').innerHTML=[['all',T('Todas','All')],['p',T('Pendientes','Pending')],['l',T('Listas ✓','Done ✓')]].map(([k,l])=>`<button class="tab ${tf===k?'on':''}" onclick="tf='${k}';renderTasks()">${l}</button>`).join('');
+let x=S.get(K.tk);if(tf==='p')x=x.filter(v=>!v.done);if(tf==='l')x=x.filter(v=>v.done);x.sort((a,b)=>a.done-b.done||(a.date||'9').localeCompare(b.date||'9'));
+$('tkList').innerHTML=x.length?`<div class="card">${x.map(t=>tkRow(t,1)).join('')}</div>`:empty('✅',tf==='l'?T('Nada completado aún','Nothing completed yet'):T('¡Todo al día!','All caught up!'))}
+
+/* ---------- Qué traer ---------- */
+function togBr(id){const l=S.get(K.br),i=l.find(v=>v.id===id);if(i)i.done=!i.done;S.set(K.br,l);renderHome();brModal()}
+function delBr(id){S.set(K.br,S.get(K.br).filter(v=>v.id!==id));renderHome();brModal()}
+function addBring(){om(T('Qué traer mañana','What to bring tomorrow'),`<input class="inp" id="bI" placeholder="${T('Ej: cuaderno de física...','E.g. physics notebook...')}" onkeydown="if(event.key==='Enter')saveBr()"><button class="btn p w" onclick="saveBr()">${T('Agregar','Add')}</button><div id="bm" class="card" style="margin-top:14px"></div>`);brModal()}
+function saveBr(){const v=$('bI').value.trim();if(!v)return;const l=S.get(K.br);l.push({id:uid(),text:v,done:false});S.set(K.br,l);$('bI').value='';renderHome();brModal()}
+const brRow=b=>`<div class="row"><div class="ck ${b.done?'d':''}" onclick="togBr('${b.id}')">${b.done?'✓':''}</div><div class="grow t1 ${b.done?'done':''}">${esc(b.text)}</div><span class="x" onclick="delBr('${b.id}')">✕</span></div>`;
+function brModal(){const c=$('bm');if(!c)return;const l=S.get(K.br);c.innerHTML=l.length?l.map(brRow).join(''):empty('🎒',T('Lista vacía','Empty list'))}
+function clrBr(){S.set(K.br,S.get(K.br).filter(b=>!b.done));renderHome()}
+
+/* ---------- Objetivos ---------- */
+const period=s=>{const n=new Date();if(s==='w'){n.setDate(n.getDate()-(n.getDay()+6)%7);return iso(n)}return s==='m'?iso(n).slice(0,7):s==='y'?String(n.getFullYear()):''};
+const oDone=o=>o.steps.length?o.steps.every(s=>s.done):!!o.done;
+const oPct=o=>o.steps.length?Math.round(o.steps.filter(s=>s.done).length/o.steps.length*100):o.done?100:0;
+/* actuales + anteriores sin terminar */
+const oList=s=>S.get(K.obj).filter(o=>o.scope===s&&(o.period===period(s)||!oDone(o)));
+const oName=s=>({w:T('Semana','Week'),m:T('Mes','Month'),y:T('Año','Year'),v:T('Vacaciones','Holidays')})[s];
+function editObj(id){const o=S.get(K.obj).find(x=>x.id===id)||{title:'',scope:ot,steps:[]};
+const sc=['w','m','y',...(mode==='vac'||o.scope==='v'?['v']:[])];
+om(id?T('Editar objetivo','Edit goal'):T('Nuevo objetivo','New goal'),`<label class="lb">${T('Tipo','Type')}</label><select class="inp" id="oS">${opt(sc.map(s=>[s,oName(s)]),o.scope)}</select><label class="lb">${T('Objetivo','Goal')}</label><input class="inp" id="oT" value="${esc(o.title)}" placeholder="${T('Ej: mejorar mi inglés','E.g. improve my English')}"><label class="lb">${T('¿Qué tienes que hacer para lograrlo? (un paso por línea)','What do you need to do to achieve it? (one step per line)')}</label><textarea class="inp" id="oP" rows="5">${esc(o.steps.map(s=>s.text).join('\n'))}</textarea><button class="btn p w" onclick="saveObj('${id||''}')">${T('Guardar','Save')}</button>`)}
+function saveObj(id){const title=$('oT').value.trim();if(!title)return toast(T('⚠️ Escribe el objetivo','⚠️ Write the goal'));const all=S.get(K.obj),old=all.find(x=>x.id===id),scope=$('oS').value;
+const prev=old?[...old.steps]:[];const steps=$('oP').value.split('\n').map(x=>x.trim()).filter(Boolean).map(text=>{const i=prev.findIndex(s=>s.text===text);return i>=0?prev.splice(i,1)[0]:{id:uid(),text,done:false}});
+if(old)Object.assign(old,{title,steps,scope,period:old.scope===scope?old.period:period(scope)});else all.push({id:uid(),title,scope,steps,done:false,period:period(scope)});S.set(K.obj,all);ot=scope;done()}
+function oMut(id,fn){const all=S.get(K.obj),o=all.find(x=>x.id===id);if(o){fn(o);S.set(K.obj,all);renderAll()}}
+const togStep=(id,sid)=>oMut(id,o=>{const s=o.steps.find(x=>x.id===sid);s.done=!s.done;if(oDone(o))toast(T('🏆 ¡Objetivo cumplido!','🏆 Goal achieved!'))});
+const togObj=id=>oMut(id,o=>{o.done=!o.done});
+const moveObj=id=>oMut(id,o=>{o.period=period(o.scope)});
+function delObj(id){if(!confirm(T('¿Eliminar este objetivo?','Delete this goal?')))return;S.set(K.obj,S.get(K.obj).filter(x=>x.id!==id));done(T('🗑 Eliminado','🗑 Deleted'))}
+function oCard(o){const old=o.period!==period(o.scope);return`<div class="card" style="margin-bottom:12px"><div class="row">${o.steps.length?'':`<div class="ck ${o.done?'d':''}" onclick="togObj('${o.id}')">${o.done?'✓':''}</div>`}<div class="grow"><div class="t1 ${oDone(o)?'done':''}">${esc(o.title)}</div><div class="bar"><i style="width:${oPct(o)}%"></i></div></div><span class="chip o">${oPct(o)}%</span></div>${o.steps.map(s=>`<div class="row" onclick="togStep('${o.id}','${s.id}')"><div class="ck ${s.done?'d':''}">${s.done?'✓':''}</div><div class="grow t1 ${s.done?'done':''}" style="font-weight:500">${esc(s.text)}</div></div>`).join('')}<div class="row" style="justify-content:flex-end;gap:8px">${old?`<span class="chip s" style="margin-right:auto">${T('De antes','From before')}</span><button class="btn g sm" onclick="moveObj('${o.id}')">↻ ${T('Traer a hoy','Carry over')}</button>`:''}<button class="btn g sm" onclick="editObj('${o.id}')">✏️ ${T('Editar','Edit')}</button><button class="btn d sm" onclick="delObj('${o.id}')">${T('Eliminar','Delete')}</button></div></div>`}
+function renderObj(){const sc=['w','m','y',...(mode==='vac'?['v']:[])],l=oList(ot);
+$('objBody').innerHTML=`<div class="tabs big">${sc.map(s=>`<button class="tab ${ot===s?'on':''}" onclick="ot='${s}';renderObj()">${oName(s)}</button>`).join('')}</div><div id="objList">${l.length?l.map(oCard).join(''):empty('🚀',T('Aún no hay objetivos aquí.','No goals here yet.'))}</div><button class="btn p w" style="margin-top:12px" onclick="editObj()">+ ${T('Nuevo objetivo','New goal')}</button>`}
+const oSummary=s=>{const l=oList(s);return`<div class="card">${l.length?l.slice(0,4).map(o=>`<div class="row" onclick="ot='${s}';gp('obj')"><div class="grow"><div class="t1 ${oDone(o)?'done':''}">${esc(o.title)}</div><div class="bar"><i style="width:${oPct(o)}%"></i></div></div><span class="chip o">${oPct(o)}%</span></div>`).join(''):`<div class="row" style="justify-content:center"><button class="btn g sm" onclick="ot='${s}';editObj()">+ ${T('Agregar objetivo','Add goal')}</button></div>`}</div>`};
+
+/* ---------- Vacaciones: actividades ---------- */
+const WHEN=()=>[['any',T('Cualquier hora','Any time')],['am',T('Mañana','Morning')],['pm',T('Tarde','Afternoon')],['ev',T('Noche','Evening')]];
+const DUR=[[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h']];
+const COL=()=>[['copper-bg',T('🟣 Aprender','🟣 Learning')],['green-bg',T('🟢 Deporte','🟢 Sport')],['pink-bg',T('🟠 Personal','🟠 Personal')],['mint-bg',T('🔵 Descanso','🔵 Rest')],['tan-bg',T('🟡 Tareas','🟡 Chores')],['blush-bg',T('🌸 Diversión','🌸 Fun')]];
+const IDEAS=[['📚',['Leer','Read'],'any',60,4,'copper-bg'],['🏊',['Nadar','Swim'],'am',90,2,'green-bg'],['🎨',['Dibujar','Draw'],'pm',60,2,'blush-bg'],['🎸',['Practicar música','Practice music'],'pm',60,3,'copper-bg'],['👨‍🍳',['Cocinar algo nuevo','Cook something new'],'am',90,1,'tan-bg'],['👫',['Salir con amigos','Hang out with friends'],'pm',180,2,'blush-bg'],['🎬',['Noche de películas','Movie night'],'ev',120,2,'mint-bg'],['🗣',['Practicar inglés','Practice English'],'am',30,5,'copper-bg']];
+function editAct(id){const a=S.get(K.va).find(x=>x.id===id)||{name:'',when:'any',dur:60,freq:3,c:'blush-bg'};
+om(id?T('Editar actividad','Edit activity'):T('Nueva actividad','New activity'),`${id?'':`<div class="chips">${IDEAS.map((x,i)=>`<button class="tab" onclick="idea(${i})">${x[0]} ${x[1][lang==='es'?0:1]}</button>`).join('')}</div>`}<input class="inp" id="aN" value="${esc(a.name)}" placeholder="${T('Actividad (ej: montar bicicleta)','Activity (e.g. ride a bike)')}"><div class="duo"><div><label class="lb">${T('Momento','Time of day')}</label><select class="inp" id="aW">${opt(WHEN(),a.when)}</select></div><div><label class="lb">${T('Duración','Length')}</label><select class="inp" id="aD">${opt(DUR,a.dur)}</select></div><div><label class="lb">${T('Veces por semana','Times per week')}</label><select class="inp" id="aF">${opt([1,2,3,4,5,6,7].map(n=>[n,n]),a.freq)}</select></div><div><label class="lb">${T('Categoría','Category')}</label><select class="inp" id="aC">${opt(COL(),a.c)}</select></div></div><button class="btn p w" onclick="saveAct('${id||''}')">${T('Guardar','Save')}</button>`)}
+function idea(i){const x=IDEAS[i];$('aN').value=x[0]+' '+x[1][lang==='es'?0:1];$('aW').value=x[2];$('aD').value=x[3];$('aF').value=x[4];$('aC').value=x[5]}
+function saveAct(id){const name=$('aN').value.trim();if(!name)return toast(T('⚠️ Escribe la actividad','⚠️ Write the activity'));const l=S.get(K.va),v={name,when:$('aW').value,dur:+$('aD').value,freq:+$('aF').value,c:$('aC').value},o=l.find(x=>x.id===id);if(o)Object.assign(o,v);else l.push({id:uid(),...v});S.set(K.va,l);done()}
+function delAct(id){S.set(K.va,S.get(K.va).filter(x=>x.id!==id));done(T('🗑 Eliminada','🗑 Deleted'))}
+
+/* ---------- Vacaciones: horario sugerido ---------- */
+const MIN_ACT=3;
+function suggest(){const acts=S.get(K.va),bk=S.getO(K.bk);
+const days=DAYS.map(d=>{const items=[['8:00 am','Desayuno'],['1:00 pm','Almuerzo'],['7:30 pm','Cena'],['10:30 pm','Dormir 💤']].map(([t,n])=>({t,n,c:'mint-bg'}));
+const busy=[[480,540],[780,840],[1170,1230]],x=bk[d],r=x&&x.tiene?range(x.time):null;if(r){busy.push(r);items.push({t:hhmm(r[0]),n:'Deporte',c:'green-bg'})}
+return{items,busy,ids:new Set(),load:0}});
+const WIN={am:[[540,780]],pm:[[840,1170]],ev:[[1230,1350]]};
+const fit=(d,a,any)=>{const wins=a.when==='any'||any?[...WIN.am,...WIN.pm,...WIN.ev]:WIN[a.when];for(const[s,e]of wins)for(let t=s;t+a.dur<=e;t+=30)if(d.busy.every(([x,y])=>t+a.dur<=x||t>=y))return t;return null};
+const place=(a,k)=>{const target=(acts.indexOf(a)+Math.round(k*7/a.freq))%7;
+const order=[0,1,2,3,4,5,6].sort((i,j)=>days[i].load-days[j].load||Math.abs(i-target)-Math.abs(j-target));
+if(k)order.sort((i,j)=>(i!==target)-(j!==target));
+for(const any of[false,true])for(const i of order){const d=days[i];if(d.ids.has(a.id))continue;const t=fit(d,a,any);if(t===null)continue;d.busy.push([t,t+a.dur]);d.ids.add(a.id);d.load+=a.dur;d.items.push({t:hhmm(t),n:a.name,c:a.c,a:a.id});return true}return false};
+/* primero cada actividad una vez (las largas antes), luego las repeticiones */
+const missed=[],bySize=[...acts].sort((a,b)=>b.dur-a.dur);bySize.forEach(a=>{if(!place(a,0))missed.push(a.name)});
+for(let k=1;k<7;k++)bySize.forEach(a=>{if(k<a.freq)place(a,k)});
+const out={};DAYS.forEach((d,i)=>out[d]=days[i].items.sort((a,b)=>mins(a.t)-mins(b.t)));return{out,missed}}
+function makeVac(){if(S.get(K.va).length<MIN_ACT)return toast(T(`⚠️ Agrega al menos ${MIN_ACT} actividades`,`⚠️ Add at least ${MIN_ACT} activities`));
+if(S.raw(K.vs)&&!confirm(T('Esto reemplaza tu horario de vacaciones actual. ¿Continuar?','This replaces your current holiday schedule. Continue?')))return;
+const{out,missed}=suggest();S.set(K.vs,out);hm='vac';gp('hor');toast(missed.length?T('⚠️ No entró: ','⚠️ Did not fit: ')+missed.join(', '):T('✨ Horario sugerido listo','✨ Suggested schedule ready'))}
+const notPlanned=()=>{const used=new Set(Object.values(S.getO(K.vs)).flat().map(x=>x.a));return S.get(K.va).filter(a=>!used.has(a.id))};
+
+/* ---------- Vacaciones: página ---------- */
+function editDates(){const v=S.getO(K.vd);om(T('Fechas de vacaciones','Holiday dates'),`<label class="lb">${T('Empiezan','Start')}</label><input class="inp" type="date" id="vA" value="${esc(v.start||'')}"><label class="lb">${T('Terminan','End')}</label><input class="inp" type="date" id="vB" value="${esc(v.end||'')}"><button class="btn p w" onclick="saveDates()">${T('Guardar','Save')}</button>`)}
+function saveDates(){const start=$('vA').value,end=$('vB').value;if(!start||!end||end<start)return toast(T('⚠️ Revisa las fechas','⚠️ Check the dates'));S.set(K.vd,{start,end});done()}
+function vacInfo(){const v=S.getO(K.vd);if(!v.start)return null;const total=du(v.end)-du(v.start)+1,a=du(v.start),b=du(v.end);
+return a>0?T(`Faltan ${a} días para tus vacaciones`,`${a} days until your holidays`):b<0?T('Las vacaciones terminaron','Holidays are over'):T(`Día ${1-a} de ${total} · quedan ${b}`,`Day ${1-a} of ${total} · ${b} left`)}
+const MOODS=['🤩','😄','🙂','😐','😔'];
+let mood='😄';
+function saveMem(){const v=$('mm').value.trim();if(!v)return toast(T('⚠️ Escribe algo primero','⚠️ Write something first'));const l=S.get(K.mem);l.unshift({id:uid(),date:iso(),mood,text:v});S.set(K.mem,l);done()}
+function delMem(id){S.set(K.mem,S.get(K.mem).filter(x=>x.id!==id));done(T('🗑 Eliminado','🗑 Deleted'))}
+function pickMood(m,b){mood=m;b.parentNode.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function surprise(){const l=S.get(K.va);if(!l.length)return editAct();const a=l[Math.floor(Math.random()*l.length)];om(T('🎲 Haz esto ahora','🎲 Do this now'),`<div class="card timer"><div class="big" style="font-size:28px;letter-spacing:0">${esc(a.name)}</div><div class="t2">${DUR.find(d=>d[0]===a.dur)?.[1]||a.dur}</div></div><button class="btn g w" style="margin-top:12px" onclick="surprise()">${T('Otra idea','Another idea')}</button>`)}
+function renderVac(){const l=S.get(K.va),n=l.length,mem=S.get(K.mem),w=Object.fromEntries(WHEN());
+const acts=n?l.map(a=>`<div class="card" style="margin-bottom:8px"><div class="row"><div class="grow"><div class="t1">${esc(a.name)}</div><div class="t2">${w[a.when]} · ${DUR.find(d=>d[0]===a.dur)?.[1]} · ${a.freq}× ${T('por semana','a week')}</div></div><span class="x" onclick="editAct('${a.id}')">✏️</span><span class="x" onclick="delAct('${a.id}')">✕</span></div></div>`).join(''):empty('🏝️',T('Primero escribe lo que quieres hacer en tus vacaciones.','First, add what you want to do on your holidays.'));
+$('vacBody').innerHTML=`<h2>${T('Mis vacaciones','My holidays')}</h2><button class="btn g w" onclick="editDates()">📅 ${vacInfo()||T('Poner fechas de vacaciones','Set holiday dates')}</button>
+${st(T('1 · Actividades','1 · Activities'),n)}<div id="vacActs">${acts}</div><button class="btn p w" style="margin-top:8px" onclick="editAct()">+ ${T('Agregar actividad','Add activity')}</button>
+${st(T('2 · Objetivos de vacaciones','2 · Holiday goals'))}${oSummary('v')}${oList('v').length?`<button class="btn g w sm" style="margin-top:8px" onclick="ot='v';editObj()">+ ${T('Agregar objetivo','Add goal')}</button>`:''}
+${st(T('3 · Horario de vacaciones','3 · Holiday schedule'))}<button class="btn p w" onclick="makeVac()" ${n<MIN_ACT?'disabled':''}>✨ ${S.raw(K.vs)?T('Sugerir de nuevo','Suggest again'):T('Crear horario sugerido','Create suggested schedule')}</button><p class="t2" style="margin:8px 4px">${n<MIN_ACT?T(`Agrega ${MIN_ACT-n} actividad(es) más para desbloquearlo.`,`Add ${MIN_ACT-n} more activity(ies) to unlock it.`):T('Usa tus actividades y respeta tu horario de deporte.','Uses your activities and works around your sport schedule.')}</p>
+${st(T('📸 Recuerdos','📸 Memories'),mem.length)}<div class="card" style="padding:14px"><div class="chips">${MOODS.map(m=>`<button class="tab ${m===mood?'on':''}" onclick="pickMood('${m}',this)">${m}</button>`).join('')}</div><textarea class="inp" id="mm" rows="2" placeholder="${T('Lo mejor de hoy fue...','The best part of today was...')}"></textarea><button class="btn p w" onclick="saveMem()">${T('Guardar recuerdo','Save memory')}</button></div>
+${mem.map(m=>`<div class="card" style="margin-top:8px"><div class="row"><span style="font-size:24px">${m.mood}</span><div class="grow"><div class="t2">${fd(m.date)}</div><div class="t1" style="font-weight:400">${esc(m.text)}</div></div><span class="x" onclick="delMem('${m.id}')">✕</span></div></div>`).join('')}`}
+
+/* ---------- Horarios ---------- */
+const kc=n=>/lgebra|ritm|Geom|Matem/.test(n)?'k-m':/Fís|Quím|Biol/.test(n)?'k-s':/Leng|Liter|Verbal|Ingl/.test(n)?'k-l':/Hist|Geogr/.test(n)?'k-h':/Ed\./.test(n)?'k-e':'';
+const free=n=>['Recreo','Formación / ingreso','Salida'].includes(n);
+function curSlot(s){const n=new Date(),m=n.getHours()*60+n.getMinutes();let r=-1;s.forEach((x,i)=>{if(mins(x.t)<=m)r=i});return r===s.length-1?-1:r}
+function escRows(s,mark){const ci=mark?curSlot(s):-1;return s.map((x,i)=>`<div class="slot"><div class="tm">${esc(x.t)}</div><div class="ev ${kc(x.n)} ${free(x.n)?'free':''} ${i===ci?'now':''}">${esc(tx(x.n))}${i===ci?`<span class="chip u">${T('AHORA','NOW')}</span>`:''}</div></div>`).join('')}
+const getCus=()=>S.get(K.cus);
+/* almacén común para Tarde, Vacaciones y horarios propios */
+function getDay(m,d){if(m==='act')return S.getO(K.act)[d]||[];if(m==='vac')return S.getO(K.vs)[d]||[];return getCus().find(c=>'c:'+c.id===m)?.days[d]||[]}
+function setDay(m,d,list){list.sort((a,b)=>mins(a.t)-mins(b.t));if(m==='act'||m==='vac'){const k=m==='act'?K.act:K.vs,o=S.getO(k);o[d]=list;S.set(k,o)}else{const all=getCus(),c=all.find(c=>'c:'+c.id===m);if(c){c.days[d]=list;S.set(K.cus,all)}}}
+const tabsFor=()=>[...(mode==='vac'?[['vac','🏖️ '+T('Vacaciones','Holidays')],['basket','🏅 '+T('Deporte','Sport')]]:[['escolar','🏫 '+T('Escolar','School')],['basket','🏅 '+T('Deporte','Sport')],['act','🌅 '+T('Tarde','Afternoon')]]),...getCus().map(c=>['c:'+c.id,c.icon+' '+c.name])];
+function renderHor(){const tabs=tabsFor();if(!tabs.some(t=>t[0]===hm))hm=tabs[0][0];const m=hm,d=day(m),days=m==='escolar'?DAYS.slice(0,5):DAYS,isToday=d===todayName();
+let h=`<div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${m===k?'on':''}" onclick="hm='${k}';renderHor()">${esc(l)}</button>`).join('')}<button class="tab" onclick="editSch()">＋ ${T('Nuevo horario','New schedule')}</button></div>`;
+/* sin horario de vacaciones: primero las actividades */
+if(m==='vac'&&!S.raw(K.vs)){const n=S.get(K.va).length;$('horBody').innerHTML=h+`<div class="card">${empty('✨',n<MIN_ACT?T(`Primero llena tu lista de actividades (${n}/${MIN_ACT}).`,`First fill in your activities list (${n}/${MIN_ACT}).`):T('Tu lista está lista. ¡Crea tu horario!','Your list is ready. Create your schedule!'))}</div><button class="btn p w" style="margin-top:12px" onclick="${n<MIN_ACT?"gp('vac')":'makeVac()'}">${n<MIN_ACT?T('Ir a mis actividades','Go to my activities'):T('✨ Crear horario sugerido','✨ Create suggested schedule')}</button>`;return}
+if(m.startsWith('c:')){const c=getCus().find(c=>'c:'+c.id===m);h+=`<div class="card" style="margin-bottom:12px"><div class="row"><div class="grow"><div class="t1">${esc(c.icon+' '+c.name)}</div>${c.about?`<div class="t2">${esc(c.about)}</div>`:''}</div><span class="x" onclick="editSch('${c.id}')">✏️</span><span class="x" onclick="delSch('${c.id}')">✕</span></div></div>`}
+if(m==='vac'){const np=notPlanned();if(np.length)h+=`<div class="note">⚠️ ${T('Aún no están en tu horario:','Not in your schedule yet:')} <b>${np.map(a=>esc(a.name)).join(', ')}</b>. ${T('Agrégalas o','Add them or')} <a href="#" onclick="makeVac();return false">${T('pide una nueva sugerencia','get a new suggestion')}</a>.</div>`}
+if(m==='basket'){const v=Object.values(S.getO(K.bk)).filter(x=>x.tiene),hrs=v.reduce((a,x)=>{const r=range(x.time);return r?a+(r[1]-r[0])/60:a},0);h+=`<div class="stats"><div class="card stat"><b>${v.length}</b><span>${T('Sesiones / sem','Sessions / week')}</span></div><div class="card stat"><b>${Math.round(hrs*10)/10}h</b><span>${T('Horas / sem','Hours / week')}</span></div></div>`}
+h+=`<div class="tabs">${days.map(x=>`<button class="tab ${d===x?'on':''} ${x===todayName()?'today':''}" onclick="dd['${m}']='${x}';renderHor()">${dn(x).slice(0,3)}</button>`).join('')}</div>`;
+if(m==='escolar'){const s=S.getO(K.esc)[d]||[];h+=`<div class="card"><div class="gh"><span>🏫 ${dn(d)}</span><span>${s.filter(x=>!free(x.n)).length} ${T('clases','classes')}</span></div>${s.length?escRows(s,isToday):empty('🎉',T('Sin clases este día','No classes this day'))}</div>`}
+else if(m==='basket'){h+=sportCard(d)}
+else{const s=getDay(m,d);h+=`<div class="card"><div class="gh"><span>${dn(d)}</span><span>${s.length} ${T('actividades','activities')}</span></div>${s.length?s.map((x,i)=>`<div class="slot"><div class="tm">${esc(x.t)}</div><div class="ev ${esc(x.c||'copper-bg')}"><span class="grow">${esc(tx(x.n))}</span><span class="x" onclick="delEntry(${i})">✕</span></div></div>`).join(''):empty('🗒️',T('Sin actividades. Toca +','No activities. Tap +'))}</div>`}
+h+=`<button class="btn g w" style="margin-top:12px" onclick="editDay()">✏️ ${T('Editar este día','Edit this day')}</button>`;$('horBody').innerHTML=h}
+const sportCard=d=>{const x=S.getO(K.bk)[d]||{drills:[]};return`<div class="card"><div class="gh"><span>🏅 ${x.tiene?T('Entrenamiento','Training'):T('Sin entrenamiento','No training')}</span><span>${esc(x.tiene?x.time:'')}</span></div>${x.tiene?`<div class="row t2">📍 ${esc(tx(x.lugar))}</div>`:`<div class="row t2">${T('Día de descanso / recuperación','Rest / recovery day')} 💤</div>`}${(x.drills||[]).map((y,i)=>`<div class="row"><span style="color:${['var(--p)','var(--teal)','var(--coral)','var(--yel)','var(--blue)'][i%5]}">▸</span><span class="t1">${esc(tx(y))}</span></div>`).join('')}</div>`};
+function editDay(){const m=hm,d=day(m),title=T('Editar ','Edit ')+dn(d),save=T('Guardar','Save');
+if(m==='vac'&&!S.raw(K.vs))return gp('vac');
+if(m==='escolar')om(title,`<p class="t2" style="margin-bottom:8px">${T('Una por línea','One per line')}: <code>HH:MM — ${T('Curso','Course')}</code></p><textarea class="inp" id="es" rows="10">${esc((S.getO(K.esc)[d]||[]).map(s=>s.t+' — '+tx(s.n)).join('\n'))}</textarea><button class="btn p w" onclick="saveEsc()">${save}</button>`);
+else if(m==='basket'){const x=S.getO(K.bk)[d]||{};om(T('Deporte: ','Sport: ')+dn(d),`<select class="inp" id="bt">${opt([['si',T('Sí hay entrenamiento','Training day')],['no',T('No hay','No training')]],x.tiene?'si':'no')}</select><input class="inp" id="bh" value="${esc(x.time||'')}" placeholder="4:00 pm – 6:00 pm"><input class="inp" id="bl" value="${esc(tx(x.lugar||''))}" placeholder="${T('Lugar','Place')}"><textarea class="inp" id="bd" rows="5" placeholder="${T('Ejercicios, uno por línea','Exercises, one per line')}">${esc((x.drills||[]).map(tx).join('\n'))}</textarea><button class="btn p w" onclick="saveBk()">${save}</button>`)}
+else om(title,`<div class="duo"><input class="inp" type="time" id="nt"><select class="inp" id="nc">${opt(COL(),'copper-bg')}</select></div><input class="inp" id="nn" placeholder="${T('Actividad','Activity')}"><button class="btn p w" onclick="addEntry()">➕ ${T('Agregar','Add')}</button><button class="btn g w sm" style="margin-top:10px" onclick="copyDay()">📋 ${T('Copiar este día a toda la semana','Copy this day to the whole week')}</button>`)}
+function saveEsc(){const s=$('es').value.trim().split('\n').map(l=>{const m=l.match(/^(\d{1,2}:\d{2})\s*[—-]\s*(.+)$/);return m?{t:m[1],n:canon(m[2].trim())}:null}).filter(Boolean);const o=S.getO(K.esc);o[day('escolar')]=s;S.set(K.esc,o);done()}
+function saveBk(){const o=S.getO(K.bk);o[day('basket')]={tiene:$('bt').value==='si',time:$('bh').value.trim(),lugar:canon($('bl').value.trim()),drills:$('bd').value.split('\n').map(x=>canon(x.trim())).filter(Boolean)};S.set(K.bk,o);done()}
+function addEntry(){const t=$('nt').value,n=$('nn').value.trim();if(!t||!n)return toast(T('⚠️ Escribe hora y actividad','⚠️ Enter time and activity'));const m=hm,d=day(m),match=m==='vac'&&S.get(K.va).find(a=>a.name===n);setDay(m,d,[...getDay(m,d),{t:hhmm(mins(t)),n:canon(n),c:$('nc').value,...(match?{a:match.id}:{})}]);done(T('➕ Agregado','➕ Added'))}
+function delEntry(i){const m=hm,d=day(m),l=getDay(m,d);l.splice(i,1);setDay(m,d,l);renderAll()}
+function copyDay(){if(!confirm(T('Esto reemplaza los demás días. ¿Continuar?','This replaces the other days. Continue?')))return;const m=hm,l=getDay(m,day(m));DAYS.forEach(d=>setDay(m,d,l.map(x=>({...x}))));done()}
+/* horarios propios */
+function editSch(id){const c=getCus().find(x=>x.id===id)||{name:'',about:'',icon:'⭐'};
+om(id?T('Editar horario','Edit schedule'):T('Nuevo horario','New schedule'),`<input class="inp" id="sN" maxlength="30" value="${esc(c.name)}" placeholder="${T('Nombre (ej: Música, Gym, Proyecto)','Name (e.g. Music, Gym, Project)')}"><textarea class="inp" id="sA" rows="2" placeholder="${T('¿De qué trata?','What is it about?')}">${esc(c.about)}</textarea><label class="lb">${T('Icono','Icon')}</label><select class="inp" id="sI">${opt(['⭐','🎵','💪','📖','💻','🎨','🍳','🌱','🎮','✈️'].map(i=>[i,i]),c.icon)}</select><button class="btn p w" onclick="saveSch('${id||''}')">${T('Guardar','Save')}</button>`)}
+function saveSch(id){const name=$('sN').value.trim();if(!name)return toast(T('⚠️ Ponle un nombre','⚠️ Give it a name'));const all=getCus(),v={name,about:$('sA').value.trim(),icon:$('sI').value};let c=all.find(x=>x.id===id);if(c)Object.assign(c,v);else{c={id:uid(),days:{},...v};all.push(c)}S.set(K.cus,all);hm='c:'+c.id;done()}
+function delSch(id){if(!confirm(T('¿Eliminar este horario?','Delete this schedule?')))return;S.set(K.cus,getCus().filter(x=>x.id!==id));done(T('🗑 Eliminado','🗑 Deleted'))}
+
+/* ---------- Inicio ---------- */
+const lk=x=>x.t+'|'+x.n;
+function togLog(i){const x=getDay('vac',todayName())[i],log=S.getO(K.vl),d=iso(),s=new Set(log[d]||[]);s.has(lk(x))?s.delete(lk(x)):s.add(lk(x));log[d]=[...s];S.set(K.vl,log);renderHome()}
+function streak(){const log=S.getO(K.vl),d=new Date();let n=0;if(!log[iso(d)]?.length)d.setDate(d.getDate()-1);while(log[iso(d)]?.length){n++;d.setDate(d.getDate()-1)}return n}
+/* Pomodoro */
+let tsec=1500,tint=null,tstate=0;
+const tfmt=()=>String(Math.floor(tsec/60)).padStart(2,'0')+':'+String(tsec%60).padStart(2,'0');
+const tlabel=()=>tint?T('⏸ Pausar','⏸ Pause'):tstate?T('▶ Seguir','▶ Resume'):T('▶ Iniciar','▶ Start');
+const tpaint=()=>{if($('tt')){$('tt').textContent=tfmt();$('tb').textContent=tlabel()}};
+function tmr(){if(tint){clearInterval(tint);tint=null}else{tstate=1;tint=setInterval(()=>{tsec--;if(tsec<=0){tmrReset();toast(T('🎉 ¡Bloque terminado! Descansa 5 min','🎉 Block done! Take a 5 min break'))}tpaint()},1000)}tpaint()}
+function tmrReset(){clearInterval(tint);tint=null;tstate=0;tsec=1500;tpaint()}
+function renderHome(){const n=new Date(),h=n.getHours(),today=todayName(),v=mode==='vac';
+const tk=S.get(K.tk),pend=tk.filter(x=>!x.done);let pct,sub=lang==='es'?`${n.getDate()} de ${MES.es[n.getMonth()]} · ${n.getFullYear()}`:`${MES.en[n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;
+const plan=v?getDay('vac',today):[],checked=new Set(S.getO(K.vl)[iso()]||[]);
+if(v){pct=plan.length?Math.round(plan.filter(x=>checked.has(lk(x))).length/plan.length*100):0;sub=vacInfo()||sub}else pct=tk.length?Math.round((tk.length-pend.length)/tk.length*100):0;
+const hero=`<div class="hero"><div><small>${h<12?T('☀️ Buenos días','☀️ Good morning'):h<19?T('🌤 Buenas tardes','🌤 Good afternoon'):T('🌙 Buenas noches','🌙 Good evening')}</small><h1>${dn(today)}</h1><p>${sub}</p></div><div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="35" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="8"/><circle cx="42" cy="42" r="35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="${220-220*pct/100}"/></svg><span>${pct}%</span></div></div>`;
+const tasks=st('📋 '+T('Pendientes','Pending'),pend.length)+`<div class="card">${pend.length?pend.slice(0,5).map(t=>tkRow(t,0)).join('')+(pend.length>5?`<div class="row t2">+ ${pend.length-5} ${T('más','more')}</div>`:''):empty('✨',T('Todo al día, ¡excelente!','All caught up, great!'))}</div>`;
+let a,b;
+if(v){a=st('🏖️ '+T('Plan de hoy','Today’s plan'),'🔥 '+streak()+(streak()===1?T(' día',' day'):T(' días',' days')))+`<div class="card">${plan.length?plan.map((x,i)=>`<div class="row" onclick="togLog(${i})"><div class="ck ${checked.has(lk(x))?'d':''}">${checked.has(lk(x))?'✓':''}</div><div class="grow"><div class="t1 ${checked.has(lk(x))?'done':''}">${esc(tx(x.n))}</div><div class="t2">${esc(x.t)}</div></div></div>`).join(''):`<div class="row" style="justify-content:center"><button class="btn p sm" onclick="gp('vac')">${T('Planea tus vacaciones','Plan your holidays')}</button></div>`}</div><button class="btn p w" style="margin-top:12px" onclick="surprise()">🎲 ${T('Sorpréndeme','Surprise me')}</button>`;
+b=st('🏅 '+T('Deporte de hoy','Today’s sport'))+sportCard(today)+st('🌴 '+T('Objetivos de vacaciones','Holiday goals'))+oSummary('v')+tasks}
+else{const s=S.getO(K.esc)[today]||[],ex=S.get(K.ex).filter(e=>du(e.date)>=0).slice(0,3),br=S.get(K.br);
+a=st('🏫 '+T('Clases de hoy','Today’s classes'))+`<div class="card">${s.length?escRows(s,true):empty('🎉',T('Hoy no hay clases, ¡descansa!','No classes today, rest up!'))}</div>`+st('⚡ '+T('Exámenes próximos','Upcoming exams'))+`<div class="card">${ex.length?ex.map(e=>`<div class="row"><div class="grow"><div class="t1">${esc(tx(e.course))}</div><div class="t2">${fd(e.date)}</div></div>${cd(du(e.date))}</div>`).join(''):empty('📭',T('Sin exámenes próximos','No upcoming exams'))}</div>`;
+b=tasks+st('🚀 '+T('Objetivos de la semana','This week’s goals'))+oSummary('w')+st('🎒 '+T('Mañana traer','Bring tomorrow'))+`<div class="card">${br.map(brRow).join('')}<div class="row" style="justify-content:center;gap:10px"><button class="btn g sm" onclick="addBring()">+ ${T('Agregar','Add')}</button>${br.some(x=>x.done)?`<button class="btn d sm" onclick="clrBr()">${T('Borrar listos','Clear done')}</button>`:''}</div></div>`+st('⏱ '+T('Modo enfoque','Focus mode'))+`<div class="card timer"><div class="t2">${T('Pomodoro · 25 min de estudio','Pomodoro · 25 min of study')}</div><div class="big" id="tt">${tfmt()}</div><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn p" id="tb" onclick="tmr()">${tlabel()}</button><button class="btn g" onclick="tmrReset()">↺</button></div></div>`}
+$('p-home').innerHTML=hero+`<div class="hgrid"><div>${a}</div><div>${b}</div></div>`}
+
+function renderAll(){chrome();renderHome();renderExams();renderTasks();renderObj();renderHor();if(mode==='vac'){const draft=$('mm')?.value;renderVac();if(draft&&cur==='vac')$('mm').value=draft}}
+renderAll();setInterval(()=>{if(cur==='home')renderHome()},60000);
+</script>
+</body>
+</html>
